@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Patient Registration{% endblock %}
+{% block content %}
+<div class="form-wrap">
+  <div class="form-intro"><span class="eyebrow">JOIN CITY CARE</span><h1>Create your patient account</h1><p>Register once to book and manage your appointments.</p><div class="form-symbol">✚</div></div>
+  <form class="form-card" method="POST">
+    <h2>Patient registration</h2><p class="muted">Enter your details below.</p>
+    <label>Full name<input type="text" name="name" placeholder="Your full name" required></label>
+    <label>Email address<input type="email" name="email" placeholder="name@example.com" required></label>
+    <label>Phone number<input type="tel" name="phone" placeholder="Your phone number" required></label>
+    <label>Password<input type="password" name="password" minlength="8" placeholder="At least 8 characters" required></label>
+    <button class="btn btn-primary btn-full" type="submit">Create account</button>
+    <p class="form-bottom">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+  </form>
+</div>
+{% endblock %}

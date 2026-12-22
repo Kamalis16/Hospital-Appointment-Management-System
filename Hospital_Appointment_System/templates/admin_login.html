@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Admin Login{% endblock %}
+{% block content %}
+<div class="form-wrap admin-form">
+  <div class="form-intro"><span class="eyebrow">STAFF ACCESS</span><h1>Administration portal</h1><p>Sign in to manage doctors and appointments.</p><div class="form-symbol">⚙</div></div>
+  <form class="form-card" method="POST"><h2>Admin login</h2>
+    <label>Username<input name="username" required placeholder="Admin username"></label>
+    <label>Password<input type="password" name="password" required placeholder="Password"></label>
+    <button class="btn btn-primary btn-full" type="submit">Sign in</button>
+    <p class="muted tiny">Demo credentials are provided in README.md.</p>
+  </form>
+</div>
+{% endblock %}

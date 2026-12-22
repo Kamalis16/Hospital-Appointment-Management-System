@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Book Appointment{% endblock %}
+{% block content %}
+<div class="booking-layout">
+  <aside class="booking-doctor">
+    <span class="eyebrow">APPOINTMENT BOOKING</span><div class="doctor-avatar avatar-large">{{ doctor.name.split(' ')[1][0] if doctor.name.split()|length > 1 else 'D' }}</div>
+    <h2>{{ doctor.name }}</h2><p class="specialty-tag">{{ doctor.specialization }}</p>
+    <p>{{ doctor.experience }} years of experience</p><hr>
+    <small>Available days</small><strong>{{ doctor.available_days }}</strong>
+    <small>Typical hours</small><strong>{{ doctor.available_time }}</strong>
+  </aside>
+  <form class="form-card booking-form" method="POST">
+    <h2>Choose your appointment</h2><p class="muted">Select a date and time. Booked time slots cannot be selected again.</p>
+    <label>Appointment date<input type="date" name="appointment_date" min="{{ min_date }}" required></label>
+    <label>Appointment time
+      <select name="appointment_time" required>
+        <option value="">Select a time slot</option>
+        <option>09:00 AM</option><option>10:00 AM</option><option>11:00 AM</option>
+        <option>12:00 PM</option><option>02:00 PM</option><option>03:00 PM</option><option>04:00 PM</option>
+      </select>
+    </label>
+    <label>Reason for visit <textarea name="reason" rows="4" placeholder="Briefly describe the reason for your visit (optional)"></textarea></label>
+    <button class="btn btn-primary btn-full" type="submit">Confirm appointment</button>
+    <p class="muted tiny">Demo project only. For real care, contact a licensed healthcare provider.</p>
+  </form>
+</div>
+{% endblock %}

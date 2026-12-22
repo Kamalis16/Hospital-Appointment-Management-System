@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">ADMINISTRATION</span><h1>Hospital overview</h1><p>Manage appointments and maintain the doctor directory.</p></section>
+<div class="stats-grid">
+  <div class="stat-card"><span>Registered patients</span><strong>{{ stats.patients }}</strong></div>
+  <div class="stat-card"><span>Doctors</span><strong>{{ stats.doctors }}</strong></div>
+  <div class="stat-card"><span>Total appointments</span><strong>{{ stats.appointments }}</strong></div>
+  <div class="stat-card"><span>Active bookings</span><strong>{{ stats.booked }}</strong></div>
+</div>
+<section class="section table-section"><div class="section-heading"><div><h2>Appointment management</h2><p class="muted">Update appointment status when required.</p></div></div>
+{% if appointments %}<div class="table-scroll"><table><thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th>Update status</th></tr></thead><tbody>
+{% for a in appointments %}<tr><td>{{ a.patient_name }}</td><td>{{ a.doctor_name }}<small class="table-sub">{{ a.specialization }}</small></td><td>{{ a.appointment_date }}</td><td>{{ a.appointment_time }}</td><td><span class="status status-{{ a.status|lower }}">{{ a.status }}</span></td><td><form class="inline-form" method="POST" action="{{ url_for('update_appointment_status', appointment_id=a.id) }}"><select name="status"><option {% if a.status=='Booked' %}selected{% endif %}>Booked</option><option {% if a.status=='Completed' %}selected{% endif %}>Completed</option><option {% if a.status=='Cancelled' %}selected{% endif %}>Cancelled</option></select><button class="btn-small" type="submit">Save</button></form></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty-state"><h3>No appointments yet</h3></div>{% endif %}
+</section>
+<section class="section admin-add"><div class="section-heading"><div><h2>Manage doctors</h2><p class="muted">Add a doctor to the directory.</p></div></div>
+<form class="add-doctor-form" method="POST" action="{{ url_for('add_doctor') }}"><label>Doctor name<input name="name" required placeholder="Dr. Name"></label><label>Specialization<input name="specialization" required placeholder="Specialization"></label><label>Experience (years)<input type="number" name="experience" min="0" value="1" required></label><button class="btn btn-primary" type="submit">Add doctor</button></form>
+<div class="doctor-admin-list">{% for d in doctors %}<div><span><strong>{{ d.name }}</strong><small>{{ d.specialization }}</small></span><form method="POST" action="{{ url_for('delete_doctor', doctor_id=d.id) }}" onsubmit="return confirm('Delete this doctor?')"><button class="btn-small btn-danger" type="submit">Delete</button></form></div>{% endfor %}</div>
+</section>
+{% endblock %}

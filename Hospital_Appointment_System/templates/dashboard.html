@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}My Appointments{% endblock %}
+{% block content %}
+<section class="page-heading dashboard-heading"><div><span class="eyebrow">PATIENT PORTAL</span><h1>Hello, {{ session.get('patient_name') }}!</h1><p>Here is an overview of your hospital appointments.</p></div><a class="btn btn-primary" href="{{ url_for('doctors') }}">+ Book appointment</a></section>
+<div class="stats-grid"><div class="stat-card"><span>Total appointments</span><strong>{{ appointments|length }}</strong></div><div class="stat-card"><span>Booked</span><strong>{{ appointments|selectattr('status','equalto','Booked')|list|length }}</strong></div><div class="stat-card"><span>Completed / Cancelled</span><strong>{{ appointments|rejectattr('status','equalto','Booked')|list|length }}</strong></div></div>
+<section class="section table-section"><div class="section-heading"><div><h2>Your appointments</h2><p class="muted">Review or cancel your bookings below.</p></div></div>
+{% if appointments %}
+<div class="table-scroll"><table><thead><tr><th>Doctor</th><th>Specialization</th><th>Date</th><th>Time</th><th>Status</th><th>Action</th></tr></thead><tbody>
+{% for a in appointments %}
+<tr><td>{{ a.doctor_name }}</td><td>{{ a.specialization }}</td><td>{{ a.appointment_date }}</td><td>{{ a.appointment_time }}</td><td><span class="status status-{{ a.status|lower }}">{{ a.status }}</span></td><td>{% if a.status == 'Booked' %}<form method="POST" action="{{ url_for('cancel_appointment', appointment_id=a.id) }}" onsubmit="return confirm('Cancel this appointment?')"><button class="btn-small btn-danger" type="submit">Cancel</button></form>{% else %}—{% endif %}</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}<div class="empty-state"><div>▦</div><h3>No appointments yet</h3><p>Browse our doctors to book your first appointment.</p><a class="btn btn-primary" href="{{ url_for('doctors') }}">Find a doctor</a></div>{% endif %}
+</section>
+{% endblock %}
